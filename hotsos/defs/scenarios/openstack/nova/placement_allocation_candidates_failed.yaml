@@ -1,0 +1,34 @@
+vars:
+  # nova/scheduler/client/report.py get_allocation_candidates(): logged when
+  # GET /allocation_candidates returns a status other than 200. The
+  # 'Got 503: <body>.' part is on the next line, which has no timestamp,
+  # so it is not matched.
+  expr_candidates_failed: '^([\d-]+) ([\d:]+)\.\d{3} \d+ ERROR nova\.scheduler\.client\.report .+ Failed to retrieve allocation candidates from placement API for filters'
+checks:
+  # At least 3 within the hour before the latest one, to filter out a few
+  # failed requests, for example while placement restarts. This is a noise
+  # filter, not a duration.
+  candidates_failed:
+    input: 'var/log/nova/nova-scheduler.log'
+    search:
+      expr: $expr_candidates_failed
+      hint: 'allocation candidates'
+      constraints:
+        min-results: 3
+        search-period-hours: 1
+        search-result-age-hours: 24
+conclusions:
+  nova-placement-allocation-candidates-failed:
+    decision: candidates_failed
+    raises:
+      type: OpenstackWarning
+      message: >-
+        nova-scheduler logged {count} failed requests for Placement
+        allocation candidates within one hour on {dates}. Instance scheduling
+        may have failed with 'No valid host was found'. Please check the HTTP
+        status after each error. For 5xx check the Placement API logs, for
+        400 check requested resources and traits, and for 406 check the API
+        microversion.
+      format-dict:
+        count: '@checks.candidates_failed.search.num_results'
+        dates: '@checks.candidates_failed.search.results_group_1:unique_comma_join'
