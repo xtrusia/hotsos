@@ -192,13 +192,12 @@
         <span class="hs-section__mono" aria-hidden="true">{{ section.monogram }}</span>
         <div class="hs-section__titles">
           <h2 class="hs-section__name">{{ section.name }}</h2>
-          <p class="hs-section__meta">{{ section.items }} top-level item(s) &middot; {{ section.leaves }} value(s)</p>
         </div>
         <div class="hs-section__badges">
           {% if section.bugs %}<span class="hs-badge hs-badge--bug">{{ section.bugs }} bug(s)</span>{% endif %}
           {% if section.warnings %}<span class="hs-badge hs-badge--issue">{{ section.warnings }} issue(s)</span>{% endif %}
         </div>
-        <button type="button" class="hs-section__collapse" aria-expanded="true">Collapse all</button>
+        <button type="button" class="hs-section__collapse" aria-expanded="{{ 'false' if section.collapsed else 'true' }}">{{ 'Expand all' if section.collapsed else 'Collapse all' }}</button>
       </div>
       <div class="hs-section__body">
         {{ section.content | safe }}

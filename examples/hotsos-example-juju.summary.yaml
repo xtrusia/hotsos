@@ -1,6 +1,9 @@
 hotsos:
   version: development
   repo-info: 0e374261
+  dpkg:
+  events:
+  scenarios:
 system:
   hostname: compute4
   os: ubuntu focal
@@ -86,3 +89,6 @@ juju:
         may still be worth investigating.
       - Juju logs for unit(s) 'nova-compute/0' contain 24 Traceback(s) from the last
         48 hours - please check.
+      - 'Juju unit logs report hook failures for update-status (log entry count: 6).
+        Please check ''juju status'' and the preceding unit log entries; if a unit
+        is in error, fix the cause and run ''juju resolved <unit>''.'
