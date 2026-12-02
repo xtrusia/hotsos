@@ -13,8 +13,8 @@ conclusions:
       message: >-
         MySQL logged {count} TCP port bind failure(s) on {dates}
         ({errors}). Each failure prevented that instance from starting.
-        Please use the port in the accompanying error log entry to check
-        for a listener with 'ss -ltnp' and verify its MySQL settings.
+        Please check /var/log/mysql/error.log and the configured MySQL bind address.
+        Please use 'ss -ltnp' to check for a listener on the configured port.
         Please see services in the mysql summary.
       format-dict:
         count: '@checks.bind-failed.search.num_results'
