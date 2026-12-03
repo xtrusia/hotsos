@@ -148,6 +148,9 @@ class CommandCatalog(UserDict):
             'ls_lanR_sys_block':
                 [BinCmd('ls -lanR /sys/block/'),
                  FileCmd('sos_commands/block/ls_-lanR_.sys.block')],
+            'ls_alZR_var_crash':
+                [BinCmd('ls -alZR /var/crash/'),
+                 FileCmd('sos_commands/apport/ls_-alZR_.var.crash')],
             'lsblk_O_P':
                 [BinCmd('lsblk -O -P'),
                  FileCmd('sos_commands/block/lsblk_-O_-P')],
@@ -197,8 +200,12 @@ class CommandCatalog(UserDict):
                  # supported in sos at some point.
                  FileCmd('sos_commands/pebble/pebble_services')],
             'ps':
-                [BinCmd('ps auxwww'),
+                [BinCmd('ps auxwwwm'),
                  FileCmd('ps')],
+            # Lists every thread (LWP) with its own state, pid and command.
+            'ps_elfl':
+                [BinCmd('ps -elfL'),
+                 FileCmd('sos_commands/process/ps_-elfL')],
             'ps_axo_flags':
                 [BinCmd('ps axo flags,state,uid,pid,ppid,pgid,sid,cls,'
                         'pri,addr,sz,wchan:20,lstart,tty,time,cmd'),
