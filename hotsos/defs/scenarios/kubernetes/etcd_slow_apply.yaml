@@ -1,0 +1,73 @@
+vars:
+  # The zap encoder writes "msg" before the request payload. In CRI logs
+  # the warning can start on a partial (P) line; a final (F) line can also
+  # contain an entire warning.
+  expr_cri: '^(\d{4}-\d{2}-\d{2})T([\d:]+)\S* (?:stdout|stderr) [FP] \{"level":"warn",.*"msg":"apply request took too long"'
+  expr_journal: '^(\w{3,5}\s+\d{1,2}|\d{4}-\d{2}-\d{2})[T ]([\d:]+)\S* \S+ k8s\.etcd\[\d+\]: \{"level":"warn","ts":"(\d{4}-\d{2}-\d{2}T[\d:]+(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2}))",.*"msg":"apply request took too long"'
+checks:
+  pod_logs:
+    input: 'var/log/pods/kube-system_etcd-*/etcd/*.log'
+    search: $expr_cri
+  sos_journal:
+    input:
+      - sos_commands/logs/journalctl_--no-pager*
+      - sos_commands/kubernetes/journalctl*
+    search: $expr_journal
+  etcd_journal:
+    input:
+      command: journalctl
+      options:
+        kwargs:
+          unit: snap.k8s.etcd
+    search: $expr_journal
+conclusions:
+  etcd-slow-apply-pod:
+    decision: pod_logs
+    raises:
+      type: KubernetesWarning
+      message: >-
+        etcd pod logs recorded slow requests on {dates}, which can delay
+        Kubernetes API calls. Please check the etcd pod logs for slow WAL sync
+        warnings around those dates. Please see pods in the kubernetes summary.
+      format-dict:
+        dates: '@checks.pod_logs.search.results_group_1:unique_comma_join'
+  etcd-slow-apply-sos-journal:
+    decision:
+      - sos_journal
+      - not: etcd_journal
+    raises:
+      type: KubernetesWarning
+      message: >-
+        The etcd service logged slow requests, including one at {timestamp},
+        which can delay Kubernetes API calls. Please check the etcd journal for
+        'slow fdatasync' around those times. Please see services in the
+        kubernetes summary.
+      format-dict:
+        timestamp: '@checks.sos_journal.search.results_group_3:first'
+  etcd-slow-apply-journal:
+    decision:
+      - etcd_journal
+      - not: sos_journal
+    raises:
+      type: KubernetesWarning
+      message: >-
+        The etcd service logged slow requests, including one at {timestamp},
+        which can delay Kubernetes API calls. Please check the etcd journal for
+        'slow fdatasync' around those times. Please see services in the
+        kubernetes summary.
+      format-dict:
+        timestamp: '@checks.etcd_journal.search.results_group_3:first'
+  etcd-slow-apply-both-journals:
+    decision:
+      - sos_journal
+      - etcd_journal
+    raises:
+      type: KubernetesWarning
+      message: >-
+        The etcd service logged slow requests, including one at {export_time}
+        in the journal export and one at {journal_time} in the binary journal.
+        Please check the etcd journal for 'slow fdatasync' around those times.
+        Please see services in the kubernetes summary.
+      format-dict:
+        export_time: '@checks.sos_journal.search.results_group_3:first'
+        journal_time: '@checks.etcd_journal.search.results_group_3:first'
