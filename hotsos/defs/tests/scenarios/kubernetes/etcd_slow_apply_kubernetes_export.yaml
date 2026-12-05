@@ -1,0 +1,13 @@
+target-name: etcd_slow_apply.yaml
+data-root:
+  files:
+    sos_commands/kubernetes/journalctl_--no-pager_--unit_snap.k8s.: |
+      Feb 11 10:20:30 k8s-host k8s.etcd[1700]: {"level":"warn","ts":"2022-02-11T10:20:30.123Z","caller":"txn/util.go:93","msg":"apply request took too long","took":"250ms","expected-duration":"100ms","prefix":"read-only range ","request":"key:example","response":"range_response_count:1 size:100"}
+  copy-from-original:
+    - sos_commands/date/date
+raised-issues:
+  KubernetesWarning: >-
+    The etcd service logged slow requests, including one at
+    2022-02-11T10:20:30.123Z, which can delay Kubernetes API calls. Please
+    check the etcd journal for 'slow fdatasync' around those times. Please see
+    services in the kubernetes summary.

@@ -1,0 +1,11 @@
+target-name: etcd_slow_apply.yaml
+data-root:
+  files:
+    var/log/pods/kube-system_etcd-node1_0123456789abcdef/etcd/0.log: |
+      2022-02-11T10:20:30.123456789Z stderr P {"level":"warn","ts":"2022-02-11T10:20:30.123Z","caller":"txn/util.go:93","msg":"apply request took too long","took":"250ms","expected-duration":"100ms","prefix":"read-only range ","request":"key:
+      2022-02-11T10:20:30.123456789Z stderr F example","response":"range_response_count:1 size:100"}
+raised-issues:
+  KubernetesWarning: >-
+    etcd pod logs recorded slow requests on 2022-02-11, which can delay
+    Kubernetes API calls. Please check the etcd pod logs for slow WAL sync
+    warnings around those dates. Please see pods in the kubernetes summary.

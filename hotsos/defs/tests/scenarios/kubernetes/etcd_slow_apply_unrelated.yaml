@@ -1,0 +1,8 @@
+target-name: etcd_slow_apply.yaml
+data-root:
+  files:
+    var/log/pods/kube-system_etcd-node1_0123456789abcdef/etcd/0.log: |
+      2022-02-11T10:20:30.123456789Z stderr F {"level":"warn","msg":"failed to apply request","took":"250ms"}
+  copy-from-original:
+    - sos_commands/date/date
+raised-issues:

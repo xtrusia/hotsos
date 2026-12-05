@@ -1,0 +1,26 @@
+target-name: etcd_slow_apply.yaml
+mock:
+  patch.object:
+    # The test harness removes the per-test output directory. Preserve the
+    # mocked file until it is searched even when its mtime has not ticked.
+    hotsos.core.host_helpers.cli.cli.CLIHelperFile:
+      kwargs:
+        attribute: __exit__
+        return_value: false
+    hotsos.core.host_helpers.cli.cli.JournalctlBinFileCmd:
+      kwargs:
+        attribute: __call__
+        return_value.source: null
+        return_value.value:
+          - |
+            2022-02-10T12:00:00+0000 k8s-host k8s.etcd[1701]: {"level":"warn","ts":"2022-02-10T12:00:00.000Z","caller":"txn/util.go:93","msg":"apply request took too long","took":"250ms","expected-duration":"100ms","prefix":"read-only range ","request":"key:example","response":"range_response_count:1 size:100"}
+data-root:
+  files:
+    sos_commands/date/date: |
+      Fri Feb 11 19:23:39 UTC 2022
+raised-issues:
+  KubernetesWarning: >-
+    The etcd service logged slow requests, including one at
+    2022-02-10T12:00:00.000Z, which can delay Kubernetes API calls. Please
+    check the etcd journal for 'slow fdatasync' around those times. Please see
+    services in the kubernetes summary.
