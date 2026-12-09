@@ -1,0 +1,8 @@
+target-name: etcd_slow_apply.yaml
+data-root:
+  files:
+    sos_commands/logs/journalctl_--no-pager: |
+      Feb 11 10:20:30 k8s-host etcd[1700]: {"level":"warn","ts":"2022-02-11T10:20:30.123Z","caller":"txn/util.go:93","msg":"apply request took too long","took":"250ms","expected-duration":"100ms","prefix":"read-only range ","request":"key:example","response":"range_response_count:1 size:100"}
+  copy-from-original:
+    - sos_commands/date/date
+raised-issues:
