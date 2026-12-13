@@ -235,7 +235,7 @@ class KernelSummary(KernelChecks):
         return KdumpCrashes().summary or None
 
     @staticmethod
-    @summary_entry("pcie-aer", 7)
+    @summary_entry("pcie-aer", 8)
     def summary_pcie_aer():
         """Count uncorrectable AER and recovery errors by PCI address."""
         path = os.path.join(HotSOSConfig.data_root, 'var/log/kern.log')
