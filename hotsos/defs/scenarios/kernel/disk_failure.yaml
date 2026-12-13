@@ -6,11 +6,11 @@ checks:
     #       "Jun  8 10:48:13 compute4 kernel:"
     #       or
     #       "Jun 08 10:48:13 compute4 kernel:"
-    expr: '.* kernel: \[[^]]+\] (?:.+ )?critical medium error, dev ([^,\s]+)'
+    expr: '.* kernel: \[[^]]+\](?:\[\s*[TC][0-9]+\])? (?:.+ )?critical medium error, dev ([^,\s]+)'
   any_io_error:
     input:
       path: 'var/log/kern.log'
-    expr: '.* kernel: \[[^]]+\] (?:blk_update_request: |(?=I/O error, dev ))(?!critical medium error,)(.*?) error, dev ([^,\s]+)'
+    expr: '.* kernel: \[[^]]+\](?:\[\s*[TC][0-9]+\])? (?:blk_update_request: |(?=I/O error, dev ))(?!critical medium error,)(.*?) error, dev ([^,\s]+)'
 conclusions:
   failing_disk:
     decision: disk_failure
