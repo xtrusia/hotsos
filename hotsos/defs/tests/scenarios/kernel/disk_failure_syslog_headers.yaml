@@ -1,0 +1,12 @@
+target-name: disk_failure.yaml
+data-root:
+  files:
+    var/log/kern.log: |
+      Sept 19 12:00:01 node kern.err kernel: [ 2000.100000] critical medium error, dev sda, sector 10 op 0x0:(READ) flags 0x0 phys_seg 1 prio class 0
+      Sept 19  12:00:02 kernel: [ 2001.100000] I/O error, dev sdb, sector 20 op 0x0:(READ) flags 0x0 phys_seg 1 prio class 0
+raised-issues:
+  KernelError: >-
+    critical medium error detected in kern.log for device sda. This implies
+    that this disk has a hardware issue!
+  KernelWarning: >-
+    Block I/O error 'I/O' detected for device sdb.
