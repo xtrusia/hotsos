@@ -106,9 +106,11 @@ conclusions:
     raises:
       type: KernelWarning
       message: >-
-        The kernel logged NVMe reset attempts for {ctrls} on {dates}. Please use 'nvme list' and 'nvme
-        smart-log /dev/<controller>' to check drive identity and health. Please
-        see smartctl.unhealthy-disks in the storage summary when available.
+        The kernel logged NVMe reset attempts for {ctrls} on {dates}. Please
+        use 'nvme list' to identify the affected controller. Please check its
+        health with 'nvme smart-log /dev/nvme0', replacing the example nvme0
+        with each affected controller. Please see smartctl.unhealthy-disks in
+        the storage summary when available.
       format-dict:
         ctrls: '@checks.nvme_reset_file.search.results_group_3:unique_comma_join'
         dates: '@checks.nvme_reset_file.search.results_group_1:unique_comma_join'
@@ -119,11 +121,11 @@ conclusions:
     raises:
       type: KernelWarning
       message: >-
-        The kernel journal recorded NVMe reset attempts for {ctrls} on {dates}.
-        Please use 'nvme list' and
-        'nvme smart-log /dev/<controller>' to check drive identity and health.
-        Please see smartctl.unhealthy-disks in the storage summary when
-        available.
+        The kernel journal recorded NVMe reset attempts for {ctrls} on
+        {dates}. Please use 'nvme list' to identify the affected controller.
+        Please check its health with 'nvme smart-log /dev/nvme0', replacing
+        the example nvme0 with each affected controller. Please see
+        smartctl.unhealthy-disks in the storage summary when available.
       format-dict:
         ctrls: '@checks.nvme_reset_journal.search.results_group_3:unique_comma_join'
         dates: '@checks.nvme_reset_journal.search.results_group_1:unique_comma_join'
@@ -136,9 +138,10 @@ conclusions:
       message: >-
         The kernel logged NVMe reset attempts for {file_ctrls} on {file_dates}
         in text logs and for {ctrls} on {dates} in the journal. Please use
-        'nvme list' and 'nvme smart-log /dev/<controller>' to check drive
-        identity and health. Please see smartctl.unhealthy-disks in the storage
-        summary when available.
+        'nvme list' to identify the affected controller. Please check its
+        health with 'nvme smart-log /dev/nvme0', replacing the example nvme0
+        with each affected controller. Please see smartctl.unhealthy-disks in
+        the storage summary when available.
       format-dict:
         ctrls: '@checks.nvme_reset_journal.search.results_group_3:unique_comma_join'
         dates: '@checks.nvme_reset_journal.search.results_group_1:unique_comma_join'

@@ -15,6 +15,7 @@ raised-issues:
     smartctl.unhealthy-disks in the storage summary when available.
   KernelWarning: >-
     The kernel logged NVMe reset attempts for nvme0 on Feb 10. Please use
-    'nvme list' and 'nvme smart-log
-    /dev/<controller>' to check drive identity and health. Please see
-    smartctl.unhealthy-disks in the storage summary when available.
+    'nvme list' to identify the affected controller. Please check its health
+    with 'nvme smart-log /dev/nvme0', replacing the example nvme0 with each
+    affected controller. Please see smartctl.unhealthy-disks in the storage
+    summary when available.
